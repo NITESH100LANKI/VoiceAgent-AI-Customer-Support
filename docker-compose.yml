@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  agentic-voice-assistant:
+    build: .
+    container_name: agentic-voice-assistant
+    ports:
+      - "8000:8000"
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      - ./analytics.db:/app/analytics.db
+      - ./chroma_db:/app/chroma_db
+    restart: unless-stopped
